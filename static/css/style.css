@@ -1,0 +1,123 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #FDFBF7; /* Cream Pastel Lembut */
+    color: #2D3436; /* Abu gelap agar teks terbaca jelas */
+    overflow: hidden;
+}
+
+.page-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+
+.visible {
+    opacity: 1;
+    z-index: 10;
+}
+
+/* Animasi Muncul dari Bawah */
+.slide-up {
+    transform: translateY(50px);
+    opacity: 0;
+    animation: slideUpAnim 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.delay {
+    animation-delay: 0.5s;
+}
+
+@keyframes slideUpAnim {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+h1 {
+    font-weight: 600;
+    font-size: 2.5rem;
+    color: #4CAF50; /* Hijau alam */
+    margin-bottom: 40px;
+    line-height: 1.3;
+}
+
+button {
+    background-color: #A8E6CF; /* Hijau Pastel */
+    color: #2D3436;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(168, 230, 207, 0.5);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(168, 230, 207, 0.8);
+    background-color: #98D8C1;
+}
+
+/* Tampilan Kamera */
+.video-container {
+    position: relative;
+    width: 80%;
+    max-width: 900px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    background-color: #000;
+}
+
+#video-stream {
+    width: 100%;
+    display: block;
+}
+
+/* Tampilan Prediksi Modern */
+.hud {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(253, 251, 247, 0.85); /* Cream semi transparan */
+    backdrop-filter: blur(5px);
+    padding: 15px 40px;
+    border-radius: 20px;
+    text-align: center;
+    border: 2px solid #A8E6CF;
+}
+
+#hasil-kata {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #4CAF50;
+    margin-bottom: 5px;
+}
+
+#hasil-akurasi {
+    font-size: 1.1rem;
+    color: #636E72;
+}

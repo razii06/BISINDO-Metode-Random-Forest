@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deteksi BISINDO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div id="landing-page" class="page-container visible">
+        <h1 class="slide-up">Pengenalan Bahasa Isyarat:<br>Angka, Huruf & Kata</h1>
+        <button id="btn-mulai" class="slide-up delay">Mulai</button>
+    </div>
+
+    <div id="main-page" class="page-container hidden">
+        <div class="video-container">
+            <img id="video-stream" src="" alt="Webcam Stream">
+            
+            <div class="hud">
+                <p id="hasil-kata">Menunggu deteksi...</p>
+                <p id="hasil-akurasi">Akurasi: 0%</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
